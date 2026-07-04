@@ -1,0 +1,16 @@
+1. use the netbeans input file , define the paramater limits ( x ,y ,z, num of BSS etc). 
+2. run netbeans to generate deployment dataset. (you will obtain multiple .csv files)
+3. Utilizing the python program add z axis column to these csv files. Now you have the complete input dataset.
+4. Feed the input dataset to komondor for simulation.skipping few steps... at the end you will obtain the output dataset.
+5. Place the dataset into respectve folders (i.e dividing dataset for train test and validation).
+6. Run the train_model.py 
+7. It will call multiple functions internally and 
+	a. Generate the graph(i.e a list of list containing node and edge features) using the input data. It creates pytorch file containing graph information(train.pt, test.pt, valid.pt) 
+	b. Start training the model by passing the hyperparameters and calling the metalayer function.
+	c. Concurrently calculate training and validation losses.
+	d. Concurrently plot these losses into graph using wandb.
+	e. At the end of epochs/training the model, Save the model state dictionary as a pytorch file. 
+8. Run the Throughput_Prediction.py file to load the saved model and predict the throughput values for the test data. 
+    It will generate multiple throughput csv files pertaining to each of the deployments and save it in respective folders.
+9. Use matlab file to calculate the MSE and RMSE values.
+10. Use python new_accuracy.py file to calculate MAPE and Accuracy values( *it calculates these values for 8 scenarios at once so after each run scenario id/location of files needs to be changed).
